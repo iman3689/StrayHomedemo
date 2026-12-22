@@ -476,6 +476,12 @@ fieldset[disabled]{opacity:.55}
   @keyframes beam{0%{opacity:0}40%{opacity:.6}80%{opacity:0}}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.hero-tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.hero-tools .note{flex-basis:100%}
+.hero-tools .note,.result .note{color:var(--night-muted)}
+.hero-tools .btn{font-size:var(--s-1);min-height:44px}
+.src-limit{margin-top:20px;padding:16px;border-left:3px solid var(--data-teal);background:var(--surface)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <style>[hidden]{display:none!important}img{max-width:100%}body{margin:0}html,body{overflow-x:clip}</style>
 </head>
@@ -507,6 +513,11 @@ fieldset[disabled]{opacity:.55}
         <a class="btn" href="#mission">從故事開始 ↓</a>
         <a class="btn btn--ghost" href="#petition">我要連署</a>
       </div>
+      <div class="hero-tools" role="group" aria-label="直接使用情境工具">
+        <p class="note">急需資訊？直接選擇情境</p>
+        <button class="btn btn--ghost" type="button" data-role="rescuer" aria-pressed="false">受傷動物通報</button>
+        <button class="btn btn--ghost" type="button" data-role="owner" aria-pressed="false">飼主晶片檢查</button>
+      </div>
     </div>
     <div class="scene-wrap">
       <svg class="scene-glow px" id="sceneGlow" viewBox="0 0 192 144" aria-hidden="true"></svg><img class="scene" id="scene" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAACQCAYAAABeUmTwAAAk5klEQVR42u19e1RUZ5bvr4A02AgCkQGhgaIv+AAxSpa9khgbO2SSiZEVtO3kaqadtml1erKMba/xkazrnT+cSdImM4S4cjMxTUzrpF2xTdDR2BOX2r5IvLq6JCJggBtKCArBAeQRsBXq/lHsz+989Z1T55w6BYU5e61aVXXej72//frt/QE22WSTTTbZZJNNNtlkk0022WSTTTbZZJNNNtlkk0022WSTTTaNHqWl5njSUnM8wTxHmP2YbQplWpwbhWAKgS0ANoXs6L84Nwonr8aw/7YA2PStoi+GZgX9HA77MdsUylqAfre01jpsDWDTt5L5bRPIpm8d8yfEJ2JxbhRypv8gqEJgm0A2hfTILyMrzSFbAGwKKeanEX9ZVhP2NGaydbWXzwVFCGwTyKaQZ36zmsIWAJvGHfOrkWy9FUJgm0A2hRTzTwu/qBn/F02hQM0hWwPYFFIjv5nkVyCawBYAm0KG+ZdlNaGt3fsxYgoFIgS2CWRTSIU4rSK9ZlGE/VpsGmtKiE9EclKmqX1lPoERsgXAplEn3oyhkOeyrCYs+XkMopOW6jrG7pd3Yk9jJrYuStTMF9gmkE13jRkUG9YNAOgZjkNsWDd6huMCzhTbAmDTmGF9PtuWqlg+d80JnH97gd/9p62qwhfvzFYse3BjKzq7OgyHRG0TyKaQpcicxxAWFQ4AGHD9MSjnsAXAppAhMmkicx5jy4YHhxTLbtYegQ2HtmlcU0trreP2jQZMyH9Cc9QP+6tH2IdfL9vHjPljC4BNIWXu8KM+z/QkDLwzLBMeWwPYhPGeDxCZXSYEEZOymWlkC4BN49be/90//Ra37+1hy1yHVmJhyQnN/RaWnIDr0Er2f0L+E1i/+g3TgDhbAGwaMz9gy6EOxGQ8IzVzNJlW2K6iZtDWADaNP6LEFk9aQDjYRfE23Y1hz7EkWwBsGlP63T/9VvE/OSkTw18fl247/PVxpiEoVCrub5NNGG+wiCH3ex5P227v9zfNnscLf+bxfNPs87lvZoHH802zp+f/LvJ8c3i5x9O2O+DmubYGsGnszZCo8DtQh56TbLQXR//kpEyg5yQi/jvWNoFsuvuIhzmERYXjk9eLMPz1cXzyepHtA9j07fADBlx/RO3lc2j/4C389fL1AIC/Xr4eHQd2oPbyOQUozgr73xYAm8ac9jRmSqENN2uPsI9IE/Kf8Ns7yBYAmzAeEmK1l8/5jOaJT63GqaoaNA7nY++BVnz3gQTF+nUrSlF7+VzAHeLsghibEKpVYlpVX1a1SLTrAWwKifYo08IvIj8zBskZ3cz2J+pv34eP3u31MZtGyBOIENgawKYxo9y0FM+et36NJ9e8a/oYWxclYsuhDtOawBYAm8aM+TcszFYwb25aikcvPIJn+LTUHI+NBrVp1MjzTbPH07Y74CZXrqZetLTWOnLTUjwAUNNy1QHcqQvQYn6rplC1BcAmUzQ8OIQh93umGbCm5aqjomYQ760p8Ox569fMEW5prXV0dnUgZ/oPpG0QaaQXZ4+xfQCbRl0LOL6b7gAA0gaO5J86zEaARBNGNrqLZo8VkSBbAGwKiIbc73nCosKB2AIvQ40IBSyIDpGDG8yZIu0wqE2B2dB/9YhlTC8yv2y51UJg+wA2BWZDW8z8RE8/lYo9jZmW2Pm2ANhkky0ANtlkC4BNNtkCYFPo0+J//c7o+DD2o7YJ43TeACsiQrYA2BQSzP/x2z8HAGSFuQAAew+0AgBKK73bdHZ1BEUIbAEYp6Mk4WGggqOvabnK1tP/u3XivKBkgkdzRr9gqri7bVYVIsLLgOuodro8BgAQk/EMZs7dhIhJ2ag6+gsAQPr9L4/ZMw1lXnJoFSn8+GfKavzqyhbkzUszfREfvnfQ55g8PRCvbIv35Jp3v/VCQMwz4JmACY4B+Jsvl+i/3i/E3zx7TPF/LIQgNy3Fc/H0S+hv38eW+ZsILywq3HD356KnXsbBAy9AraGuWvmkJhSiurJF1zK99OOfFWnvPy+TCcHZrsxxY4oY2ceIOcKfh2f+hPhE1iFNbXrRv3n2GGovn2OC0nvlA9R89H0AwINLuz2jaRL1t+9DdNJSJgS/eqVbddvXN8dhwPVHbPpPYxnggwde0DwurMIC1TdUYWr2bFMPorqyRXP/6soWVCMCefPSfLRBKDH/+Y1xcFffwKwl92Humm5dRRznN8axwu7cJXF+MS3+zAZi/Lb2Jl1z7M4v6WUm0mf78vHgUoyKEPQMxyE6aekIcz6qyfh3hMM4/MEM85sSALPMr1sLjAjCA4tC2C65tQTO6cDFj3bi/NsLcPGjz302mbXkPrbcmTcJsdlOXHznc+SsskazLcvyDhCl7UohYMsrvZqCtEByUiZ+8qJ33z+8dH2k2PxqyDxSswyM8ZYIC8SECjVyTl+Jix99jllL7lMwvk9UJtuJix99Duf0lZadu7TS+0lOylRoAH65TV6LxZQAtLU34dSZCtWDyj5WUSCO9miS+/JOxvAyxueXz1pyH9yXdyomhDATtaBI0O0bDbh9o0FqGnV2deCr+iNITvKiKY3Onh4MIhMnGAwu4z29POnXBJIJAT+68BMaBDK5AW/T1jdk4kOEbiOnl4783rM8/aYP0/v7n7MqEzPnbkJLa2C29+0bDbj0xVnMnPaAz7qv6o+g+uQuzPvRCnzw9t+ioHirz7uJyfgFYsM2jdozW1hywq/THsyRXmsAiFAffdSdMLWsXCDEH5N+h2oItKJmEMslMPjInMdws/aIgvFpmdU0c9oD6BmOkzLWvB+t8NEanV0dSIhPxOnyGMycu2nUEmMj79ATTN4JRKNG+NtBFo0gNSxKsyhpFIIjJ01NQ/Cjv9n5Xkeb1EweLYrJeAYZCQ2oadH/0viaWfr9vamPofbyOSTEJyomjAOA/EXeZ1h98g02+p8uj0Huko6R53x9zJiPknkyLcDzBq0nfjJTFEP7+uMlh94MpHjRsgumE2u1tdC6+ec2PY+tm7eEtACkpeZ4vnhHGQmbu+YEAOD82wuk+/Drb9/bg9wlX5q6RzEb7Dq0ErPmv8j+Xzz9ksLkoGf9h5euI3fJl2OeYU9LzfEUF61WNVdkIV0+l2FGCPzdq+4okBH7PhA7b3FuVEikzrWID3sufeHPAIBLX5xljC5jfrX1ZolG/sIZyT7rDpcv8HlvsWHdaGmtdYTC4DI1e7b088OHF4/6JHkRehm6rb3JJwcg/ucl+4cPL1Y93v6DOxTNT0nCt27egrzJQ8hfl4WB1yd4rl/9syOUhYDMoIyEGIVDSrOek+3Pr//mbGeApoRXC/Te/h7m/WgFKv+0C8dGvoGvMGv+i7h4+iU2CFUd/QXS7385YMfbymiQVsyf5xuen/Tmn4xGI3UnwkSGll0QSa/Wxe4/uAP565QaonH7ERTOSMa03ChU1AwiH8C8XyXDVWZ9FwCr7f99L9+Pza9fBgC88i+rMGHB02j/P3sBAEn/8Aoq/1SP//0PG9m2t+/tQWyYO2AhKCjeiso/eaM9e976NXN8yQwi8jL/+MRTTc2ebTiEOzV7tiEhcOjt3qtHAvPmpWHr5i0oLlqtm/ndu/pQkNKLY3Vt4NPnoe4H/OEJh0IYInMeU0zgvK64GGX79wMAblytx3fq30VPgxuFr7kticDkpqV4IiZl4+T+LYiJ+AoA0Hv7ewCAZ9b8h24ncLSfm7tyo6Gs7/6DO7Dlla2GE6j1DVW6fICIQGOvRqARxUWrgS+9NxUb1o2MhBgUpETjWF0bHnlyI1Ytuo1lv/w3jIdJHUo+SfGQ06vG/PQ9KWUqbuDn+O69r6NnuBtWQBBKoqegtKsDeQXPQ1YPsD5mCpb/MhJzt4WmFtVL/vqEjnljLKNCcOpMBRLiE1GQEgUAjPnHy+gPrrfl3DUnPMf+0YlYHMEETgBo5KdvAIxRrbi3tNQcT2nvANbHTGDL/v7fpuHff/3FyL8JI8zfjbuBHohvQnWQerhFBGqjQcD56JHYgpReKfMHswMYgoBzL388Hu7qG0D153A2/E8kPrVaoQkAoPr43qDUNeRM/wFKR8yc2LBu5FTdRnl/B5tRpXTbAEt85S6Bxy4uwuiB4dSckOMfb2P2vuf7K6TMDwD56zJDOhSalprjKX88nvkAs5bch9hsJ3pvfw83rtYrPnmPPI3YsG7LZ1ThE0QbFmbjocI0nH97ARLiE5EQn8gQoCQgaseyqs14sHBBnV0dQa0NCdObA1ADxslwQ2Is99SZChz/eBsKZyQzZ/f/ffaWYptVi24r/q/7YEFICkFuWornD084GOMTTVjwCialTPX5AN4cQLDuxV3pHURo8mjXoZWK7PBPXpyMS+d/A+rBL1Lzn1+Au3LjqD7r/vZ9uoSgvqHKlA9gJAoUoVcKE+ITfYRAxHXwF0vb3r7R4E3WpHiZP2vtHABA4/YL+B/CeWiqnFvvN+L0iBCUPRM66ts78oeeJZFfVIS9Bw4CAH6a47u+98oHqs58+v0ve9yVG9H85xcwc+6moBbJtLTWOpzztnnclRtHhGCpak1AfUMVG0jf/M0bmnmloOYBCIMiAzHFhnUzhiamjpiUzWx8AArGj7jqrUhylTUBiGMJMW+4SwDilTVh/kMZCNUcgFgHMPz1cR/7n18XVK00czJyZ6rXGpAWSL//ZZ/BhGfK0SqScc7bNvJrm+6oDz/4+sMS0eCsZ+CMMOJ08Y4vxVldZU0stk/CcGx7g09ZHGQh0ZHcAZU/kgbImzyE6uvhKHvmBEJp9N+6KJExvgiGu1mrjASJ66wkf2WQ+Yt2+kDW1bTAWBBpAFlxfP6inQHDcowgTh1GnC5ZuPPUmQrcvtGArLVz0Lj9AnqG4xTJrsbtF/DIkxtx/ONtyFo7B66yJmmijHyAJ9e8ywQglCIXuWneuD/hgGRoUDEfAAADJzYDAKatqrIsBCoibXmbv+bSdWwovQQRFEYRoQeXuhSJOP79WjHxtJ5EGBXH36kVVvcFZfTOoQg2CL+6fibOdmWyRBlvAgU9EUZUOCMZx7ZfQOGMZDS29/swP+CF8LrK1JGi7xyK0HXzY0Xlj8f7mD2ykT5yZNII0fSxIhIkc1STkzKRv2gnE4In17yrQE+KUILP9uXrKsoPJtHIL8sIE3ProVfXzxzZvsU0FCIskGL4U2cqFPZ+Rc0g7nk2S2r6TM2ejYT4RN3OTKiFPXnbnyfCAYnmzvDXxy01fdSiOKTy8xft5GxrSAGNP3lxsk8IlNcko0U3a49YUgRvRXg0LNDSPLWElszU+eHDi3WFU0O1Goy3/al3pYwGTmzG+tVv+PWDYLC9iFV2LzmbvOkzmoVIhJYNlD587yDGJBNc31CFr+qPeJ3eo9cUjnLj9iPoGY5TBcTp0QDV18MRqjUAJABPP5WKvQda0djejwkLXvGq7w/PAwAu7f4XvPKr6UG9Hr5QhC98582fw+UL4JwnLyjp7OpQCM14yxSfOlNhiTVhWADImc16fI7P6E+FDdCBGOUjQaLzk78uEyjzxv/1TpcZrBfondE8EbOeSoVsHqu9Z9sY46/68VyvHf5av2K7vQdaLcsGiy0S9YUbg69txfeg1j3vTovER0NCkCL0ht2IsUVVnLV2Do5v36YKa5DRlle2MiFQDeWNCAH7zVPZnSLrdR8s8C56RikwVrxUwvvImJ+n75x5A39XupsJgo+zdrghYAg03Zte5lfTFt62LOZ7hMqeb25aimflnjvvgd7Z7gIHdtxKZ8usAldaNfqb0gDFRauxv2yHglGz1s7BqV3+LypvXpouXLerrAkJ8YnspfO5Bl4gKFF2/LljSIhPRmyY74vQKjLXw/yypJdiAEiKhqupF3/58DzTAJd2R0vs96uWZFJFjTgt/KKXyYX/J0eSjqIgpN9vPtSZlprjof6iBLDzXk83Tn96BfMfymAD0s5l+7HjoWKsvqcZ+GABTn96Ba6yJi72322q8yAxv15esqwkkpfMnOk/YB0ciDmdKyZif9kOVdvfCHnzAB1IS83x5E0eYvCIe57Nwq33GwEAj7xZiNOfXoF7Vx9SR1yGlXuKwWsGeilMcTwDz50XdKdBrMzM6hlWtjjce6AVT3OagFWB/Wo65q45gbIfz2UagA8F6+31SeWhRshb++u9nwrO3Cnd4YVez5r/InqG45A3eQit7U1wV26Ec942U7if2LBufLbv+z4a2kc7Azj96RVkrZ2D059eAR7KYO/BiwAIzO5/btPz3h6yfphfb1TLkAYg6MLi3ChMSwEqusjp6tAV6+YvWktQWoeSkTe5TbGMwqv0ffw5av2djNahZJ8XIPudvy6TvYyVe4qxc9l+DwBsWJjoY7L0DMcpRv1XDzcwu3/z65eZk0vRoIETm/G3946YRA8or+eLd2Zj2qoqnN/oy+CFr7m9vtQ/OjWf3UsfD6KiZhAiCE4kYn4qjyQ/4DfLu1H01MsAwlmXaJ4eXOryuY47zXy/xGf78rHjVrriedJxdtxKBwDs/vsaOFdMlL4L+l5YckJRtA+LW2tSDoA65FkSBuWTKcVFqxUvgkwWV1mTXz+AT1Dwv6kVIkEhZJEg964+uMqa4N7VB/euPrQOJeORNwuRGt4G54qJcK6YiJ3L9mPnsv1MY9C3e1cfGrdf4DTBCexcth8bFmZjw8JsXcXvGxZmY8uhDsb8sjAoRYqefiqVdYCgZbLBgRhMi/l//9ZN/P6tm0wzElGYVQy30n8vs995lqvevIXq63LmJxKvI+K/Y5G75Eu2z+p7mrG7wMG0KjG+SPMfylDFcbW1N2FhyQnDSU8Kn586U6Ga6Dp1pgJt7U1oa2/SndU21Kc+f12mAvBWUTMIsWeQv+ZXWriW2svnGKNkJMTgSmcvMhJi2Kh/6/1GNtrTSDP/oQzsXLafqXra1lXWpADr3Xq/kQnV1kWJqs4qnbv6ejgI9kyMfDl8MrYc6vDJ7hLMm0wYWt4zHMd+i8z13QcS8OBSlyrz/1ftPXdClif7vLH7golwNfWypCOEdjIUleODFbQcAP55a4rPeb4524nC19yq18Frnvx1mZg/YtLQoASAQWHcu/rw03/PVezPawV6B2poAK3maXp4isxyI9Et3QJAtt6t9xuRlRTNHgrfds/K9ne8TczbmfTQRVUrOsq0Ld9A1t9oTwKwYWE29p5tw5XOXtb+XMwEl3zS5fd4REt+HiM1OQpnJEuZEgA+erfXslCf7Pz8dXy2L19z/weXuhT+icjAzhUT2UCUtXYO+01RQsKI+UN8Wt020RIB4Ed/wvfQjbl39SkiP6SmOrs6FGhPGJgSCQCrdS3tHZAyNf/geQEQhcVV1sRGQGezf1lPKJiIVw83oCR6yh2buneAaQIxGTZ3zQnFtnrpF7+bwkyL/7XlKpan34QzbxIzdUaD3Oke/PPWFCYAv/27a363J83D8wIPh5dpXtm6828vQOOwUujSp8/GltcuqfqdFD73R2/+5g1DkGjdrRFJOhdT7551mVK4g5kYLW8PPrnmXR8BIKGLmJTNmF7UBKJgNG6/YJg5SQAKZyQzgXGne1BRM4jYsG7wZZCE8OQL040wX0XNIBbnRukSTKtp+S8jmbCV91/z+5xkzA8O8CjWhJAJyQ9IZP5QW0m9UyBR4nTrokT85eHndYU++YHYstaIpLYqagZRXLQajdsvIH9dpo9DYkaNiQhAeuDrYybAVdaEnuE4REzK9lG7IuPTcldZk7RloBYdjezD3rNtPsudzQ6sj5mAkugpKPmkCyWfdGHaqipMW1WlsK+NkLPZgdiwbmm4NNiUUDBR4V9oUWnvAEp7B1BRM+jjc/DWAAUm6F1UXw9H/rpMNkjyQQ2jOCCe4fXG/Y0MwGFGWpcTgGr/wR1M6vkIUd68NEv6uPCj4uLcKCzOjZIKFi8EFAkCh0yFSdCZGmOWRE9B4Yxkdk1mR++jkX3oGY7Dlc5eHI3sw9HIvlETgM6TXkH3d97S3gEszo1C/rpMxIZ1S0f+iEnZyFo7hz13+hYjXrwpamT05+kvDz+PUYdCUCKKD0mK7er4mw0kM8fXA5AGcDY74Gx2sP88s/MJOEhgFK6yJsOMRfdZfT0cWbkeH2Hkr4P+86YSvz2/rbPZgaORfXj0pvdar3T2AohDz3Acqq97w5tHI/uQlRSt2Med7pEKY1ZStOI8dHyj9+mlOMW+WUnR3nP2huPKo1MUlX6ijS/zx8SCKBrEvPcRjppL160qQwmuAPBZWJlaIUbkvfu8eWk4dQaWTEChoBpIIz8ylUwvi1e/ZqJPUg1So7FjjZ//veGoxgBjOj5UekfwZPcdLmHgQd/z9IYbvk/x/HeOHa4aWeP/O1dMZHzAByLk7zP0EL6qAiAyv9RMGRmFRSfYqhCoaJbIXoTogPUMxyleCAmBUSSmlX18QulcRs/PD25ag4kY5uT3IT4KRYi7VAAo5j/4SaICSUjO7lf1R1BctNEy3I8aZSTEcKMSpKHQiEnZCoZX0xL8sUTymiP+t9Pa18h+gZzPyv317Tuk0AJ5k4d8tAIlwXgBkdWG5/sRorGaXVRzlkiy9Sm9PDV7NpN0GfOPxhSojdsvSJmcHi5989AHPYJmhpnM7mNmPyuu18x1500eYrASGsX5Z0saOCE+kUV+Aq1+gwXFMgGZQLfeb8TtG71oab3qGK2OYXnz0nC2C35h0oDSzGncfgGusjjWbZpeUkZCzMiLGtuX4Y/IMTYSQQrGvrROXF7ef435LWJGXk3zkukpS5QZKXo3ysxmtg+TpY+rr4dLCzjqG6pQXLRa9ST8cjPzBvNZPHEU4u1J/mFnrZ3DohLE/K6yJtzzbJY0GxksykqK9vlc6exlH6uIjmWU+fUIouyYlCQTfTD+HYjalsKePcNxPpqZz+zqYWbyKWU8d+pMhc/HKDn0hkD1xvep8J2ASloFDvwNik6ZmpqmJIuWlqBIDo1EWg69GTteZo9T4o2f6INPxtFyah3j77wyZrwzGnv3MyMEdAwjWXIZJIV8AREQJ4v9UybdSHMAHn1ANc9Gckx6i/wdesKg/jx48cICiQQZiYqo4U1kmKDRjLaIWWheKMYjiQ4t/4wJcBgxKVshBLQNDUa8AKjN+KKGG/NXPosAwHCGWyMSXJXPDou5Al7NFRet1gTEad0oPzrSiEmwZx5fQi+HRh2tLDDhfPQkkGQjPFP7kgQVbX+srs0vFING8ISCiZqw7Kwk7ww6WiM2HcPV1IvG9n6WKKPlBKfWoxnE+3U2O1DaO+ATCqVnnhreBiTEAGhDNWfyLM6NYoLPM39x0WrVYInacgLB8evVSiJ5HJBpE0gc/WVMroUANUN8a0RyaEVzoLz/mkIA7nk2S5EZ5uEJvNomDcCD3GQOomhSuNM9CtNFBtUQjyEKjbg/CQ5/Lj6LTEwrolL1gNZkaFYz5pHMRCJohAwURwMRb2pSLQf/nwTAqnpef35owGA40fSRgYye2/S8Jcmvs12Zujp9xYZ1o/p6OKsPdq6YyMJ0PGMSkE4NY6TH5ua3dzY7kJ8Z4/cYJdFTGPMQ8/PMRM6xeB46Lj9a89qhJHqKzygdLJIJ0PqYCXA2O6SIUL6hsb9Qq15rwCwZnaM6TM120tuctrqyRRdO22yig8fHiMTXCedNHkJp7wDK+6+xEXVxblTAhdgikCyhQG62aDERjwvyZ84YNVV4kqFZrWB+URDEpFfrUDLueTYL+esydWV8g5kvMjJfnaYGMNI6I9gJMHe6R8FEMsa+0tnLWrRU1AziaGQfnM0OLM6N0sTsm0Fj6rGpZba0s9mhi/nVjs9rl0DvwYhgyaDqZFryaFDyDUIV9hBQPYA/1aKVH7CCtCIpYsKFXoKI3tRKDInbHo3sk+7/6uEGlPdfYx81IVW7bn/XxDMjOcN6Q7JkWvHXJ16nP6ZW29bfAMQ3R/CHI0Oog+HMqhbKAZjt2sWXSNLLlCWRvEwVpykQQJwP8/m83H55xIfW0bLCGckor7smjQa5MeIo1+kU3rogjMz9AR6nTse2dcrv2DB5LXZsWDeudOLuEwAjDUv3HwwuUI4eNI02BHuQoUZhUUyfCuBdTb2q2kiWDPNHYmE9+RnwU7ivdv78TPWEnta1B2ym7upD3uShccX8CFZlQnHRasMTaIv93imKICv+oJpaPhzaMxLqJLyQN2SXLA076gn7MWoeYczmkRpkOBjT8l0keNu9JHqKwmQQmZIYccPCbKm9r+VjbFiYjVcPN2h2pOD3p+vIz4xBfmaMNDKlVxOJjj2fI+DfgxgO5cPB49YHMGrfizOTwCQWSAxFilEgfkIOCsflTR5iTqcaxsUME/AM1nmyT8H4ItPS+Z3NDraetiGBMOJMa12H+NGKEJGWCtRppndBOC2+BkPLCbaip39ITpTNC8ipMxVsWlW9gmNEwPzV4hrByAQSkjTDwIEyPdH0oeu6tyUtSE21CmckWwrQMwozqW+oYp9ApzmVgeMsnyYV8LZGoYPLegFpMbLei+rs6tD1MN3pHqAGPlngY3UYF6RXCGTZaWLiT89E6R4snJiI8v5rzBwJBBgHSS4mS6jVVosCxYZ1swIrshBqL5+TttYJ+BlbPU0qn+01AmkNlEQmIPufRyKKWoHHtlOxeX5mjKHR1wrm0CPIRrLTBM0gP0DPtdE+YvRKIQh12vfqTvcAdb7XW9o7AGpvlRreBldZuK4QKAkB+YijyU8w2xqRWqLrCXHSDRGGSG0fMS2+dfMWhQYgR5gYgbA2fLSHoj9qMGqx04Ias4uOmp6IDu3DJ7v0MCQPh5bhk9RyBfy5jDiVenok6T0eCYkIkZaN/DIzyx8aVC2pygsJLzyBNMWyZJ5gLSEQZ4VUyxHwgiAKgV5orpVwZ38MM5YRDaMNv2BRslHPe/D3Doj5AePoAZqYXYv5aTsesWzZPMFGQ5owkCirrmzx0QaykVx8QXwSxlXWpAl5IJNGCxFK5oJoMoj4Hb1Ncf2FK8kf4E0LQnSK52HmWzN8wHKdJ/t8+gqpNfdifX/8CBlpKZlZRFqMnj8xvxj+5c/DawMz0BnqR+WPD6dmzzbUYdrwHGFWCAFU8ERaSMHG9n5mcsiKXvSo7vL+a5pmCo/VKa+7pjra+vMl+ESWHr+DvyYKr5IQaO2vtk4t93E0ss9nndh8S4+GcTY7gPRoZCUBFRzU3D0yK9VYtHwc8zDoaJI40gej4qskeoppU8eqUKfacWQxfFFDykLBlBPh11GuRETdihEjaXRpBGyIEGhvwptAyUmZumHR41IAZLDcYEZrQolkoVG9VWh6wHCN7f1sBNfj1NM29B0Ko78RE2hcCoDYPdpMi3IYBI/JIjNaSEurtIC/0KjsGrKSohXX6y/rKzK6mu2vV4jGivgkmqWT5BmtsoFF7T9ER5hUPI12TAU363w5ddAdN+ftYT5EKmMMkQGNljLqAbzxzrHeqBDP+LyTTKM0OcRkPpHzm5EQA9w0wPh12hrIyqyzFtrYyMhv2AnWmwOAhVVhWg+O2bt6sr91BuDFddpMJduf5jNT28ZsKaNiv8Mw1atIZtqI9QN8MT87N3Qybd3ohofVBmOz2eMIq6TPCjzH/oM7pIkwPS+ZH6H1qGPanjov+LOjZcvzM2MYNMGo2UDMrTekKtMOMpSlGL4liLQWhFtcx9+HWOiv9x7pHQRDKMwgjRHoFElQCWWK+CBifkpaGNEc9Q1V+Kr+iOFGVXoYWI9AkAmgN17OR14ChRfD4DROWvF5fuRXY0B+oNDj7Jq9Xl6L9QzHsfY6MJhf4hNhek0eS+YIE4XA35SoNNUl39VLr23Gg+GMdmp79OZERbLLLPMT88jgCeKyQPBCZhlKz748tEPcTtxX73WYuV5Re4hCYMRm5/lJjwAEDQznrwWKuN5MXYDZ8CD6A0v/U/EN1ffKahESCiYGLcJjVeRKjfnVTCB/YDirKRCesJqfDHeGgx+YhNgVzoj9ZhUqUDSFeLNGjw2sZhLoaYeCMQoLmzX/nM0Otl953TXLhEAr9Gq0XFaNp3jgm2ih6BUUQ2A4WIAX4sFKMr+CHGGzk1XIIjOyDm2yprVGim74cKkZ+99sAo/MCtqPvw7+Xun+RXNHbBGp16QzYu7xzM+/F+oMJ4vcqEV3RJ4iH1PL/OGFwJJ5gvUKgD9B0ApViQIAi2aYEbswWxmTvluI75cazFAmLwAiL6gJgMjo5GPy32qdoy1Dg9KJEORZPQLNM8jakWuhSc12crjbyFBOBdbhdWAy7k/Mz5s6vEBYngkONE6rZvYYncbHX099gvAWzkj2cQT5vj6KqU/hDR3yJgU/NStvImm1HIFGvF6t+0Mg0G1Z2FNW0MOHcrVqpSlypCckmlAwkRXZ652zLBial2x/Ynozg3TEaOAyYOHEeVoPkuATvEPI7NF+LiMaye3ULtit7UBjJJCF6IDwPQS/LpyRbDhqxEO3NXE87Uonn55PRkKMNIchHksUCGJ+vx0jzvb5vBMjPptVFoVR0zwgAZDZYsFA51mp1vmXoiY8as13+ZFV78goC8s2tvfDiYk+c3CpzdfFoz2DPYO84vj9GJVzWoUts8okjwgEcjoWIDmrZ0LUyvbSOh+tEQCjyRhMXGY2pxHM0OXdSv8fmN5OWrOkeYcAAAAASUVORK5CYII=" width="192" height="144" alt="像素插畫：月夜裡，前腳包著繃帶的橘貓與戴紅項圈的黑狗並坐在磚牆上，旁邊石柱上有一盞亮著的路燈。">
@@ -523,7 +534,7 @@ fieldset[disabled]{opacity:.55}
       <div><p class="eyebrow"><span class="eb">Where it stops</span></p><h2 id="h-mission">聯絡不上怎麼辦？</h2></div>
       <p class="index"></p>
     </div>
-    <p class="statement">StrayHome 以<mark>「聯絡不上怎麼辦？」</mark>為核心倡議主軸，探討晶片雖能查詢到動物已登記的飼主，但却有無法即時聯繫時可能面臨的緊急醫療困境。無論是醫院、送醫的人、愛媽、善心人士和動保機關等，<u>誰能授權治療、費用相關問題，以及後續如何歸還主人</u>等，都還沒有一套清楚的流程。</p>
+    <p class="statement">StrayHome 以<mark>「聯絡不上怎麼辦？」</mark>為核心倡議主軸，探討晶片雖能查詢到動物已登記的飼主，但有無法即時聯繫時可能面臨的緊急醫療困境。無論是醫院、送醫的人、愛媽、善心人士和動保機關等，<u>誰能授權治療、費用相關問題，以及後續如何歸還主人</u>等問題，在兩則報導中引發不同意見。本站倡議主管機關研議更清楚的處理程序，不以個案推論所有地區的制度。</p>
     <div class="grid4">
       <article class="ccard"><span class="big" aria-hidden="true">01</span><p class="meta">▸ 01 / 04</p><h3>走失或受傷送醫</h3><p>路人或照顧者把走失或受傷的貓狗送到動物醫院。</p></article>
       <article class="ccard"><span class="big" aria-hidden="true">02</span><p class="meta">▸ 02 / 04</p><h3>掃到晶片</h3><p>院方掃描晶片，查到這隻動物有登記飼主。</p></article>
@@ -621,7 +632,7 @@ fieldset[disabled]{opacity:.55}
     </div>
     <div class="hotline">
       <a class="dial" href="tel:1959"><span class="w">全國 · 動物保護專線</span><span class="n">1959</span><span class="w">撥打 →</span></a>
-      <p class="note">以上是整理自公開資訊的建議做法，不是法律意見。臺中、臺北、桃園三個動保機關的頁面，目前都沒有說明「有登記飼主卻聯絡不上」的動物該怎麼處理、救治費用由誰負擔。這只代表頁面沒寫，不代表制度上沒有規定。</p>
+      <p class="note">以上是整理自公開資訊的建議做法，不是法律意見。各地規定與服務方式可能不同，實際處理請詢問所在地動保機關，不以網站摘要取代官方回覆。</p>
     </div>
   </div>
 </section>
@@ -663,7 +674,7 @@ fieldset[disabled]{opacity:.55}
           <li>例：換過號碼就更新聯絡資料</li>
           <li>例：項圈掛上寫有電話的名牌</li>
         </ol>
-        <p class="note">結果只在你的瀏覽器裡計算，不蒐集任何資料。僅供自我檢查，實際以官方網站為準。</p>
+        <p class="note">檢查答案只在目前頁面計算，不提交伺服器，也不寫入持久儲存。僅供自我檢查，實際以官方網站為準。</p>
       </aside>
     </div>
   </div>
@@ -780,7 +791,7 @@ fieldset[disabled]{opacity:.55}
         </div>
       </div>
       <form class="form" id="petForm" novalidate>
-        <p class="demo"><span class="pill">課堂 Demo</span><span>這是模擬連署，不會送出，也不保存任何資料。請填示範資料，不要輸入真實個資。</span></p>
+        <p class="demo"><span class="pill">課堂 Demo</span><span>這是模擬連署，表單內容不提交伺服器，也不寫入持久儲存。網站僅保存深淺色偏好。請填示範資料，不要輸入真實個資。</span></p>
         <div class="field"><label for="pName">暱稱（示範）</label><input type="text" id="pName" placeholder="例：浪浪路人甲" autocomplete="off"><span class="hint">請勿填寫真實姓名。</span></div>
         <div class="field"><label for="pCity">所在縣市</label>
           <select id="pCity"><option value="">請選擇</option><option>臺北市</option><option>新北市</option><option>桃園市</option><option>臺中市</option><option>臺南市</option><option>高雄市</option><option>其他縣市</option></select></div>
@@ -791,7 +802,7 @@ fieldset[disabled]{opacity:.55}
             <label class="opt"><input type="radio" name="who" id="w3" value="other"><span>關心議題</span></label>
           </div></fieldset>
         <label class="chk"><input type="checkbox" id="pOk"><span>我了解這是課堂模擬連署，不是正式連署。</span></label>
-        <p class="err" id="pErr" hidden></p>
+        <p class="err" id="pErr" role="alert" tabindex="-1" hidden></p>
         <button class="btn" type="submit" id="pSubmit">送出模擬連署</button>
       </form>
     </div>
@@ -800,7 +811,7 @@ fieldset[disabled]{opacity:.55}
       <details><summary>這個訴求是要修改法律嗎？</summary><p>不是指定修法。我們只請主管機關研議一套清楚的處理程序，可能是行政指引、作業規範或其他形式，由主管機關評估。</p></details>
       <details><summary>緊急醫療授權會不會被濫用，讓別人隨便處置我的寵物？</summary><p>我們關心的只限「傷勢危及生命、且已登記的飼主暫時聯絡不上」的情況。授權範圍有多大、由誰判斷、要留下哪些紀錄，正是希望主管機關明確規範的部分，目的是保護動物，也保障飼主。</p></details>
       <details><summary>醫藥費應該由誰負擔？</summary><p>這是目前最容易引發爭議的地方（見個案二）。本站不主張特定答案，而是希望流程裡先講清楚費用怎麼處理，讓願意出手的人不必擔心最後求償無門。</p></details>
-      <details><summary>飼主事後出現，還能把動物領回嗎？</summary><p>可以。依報導，臺南市動保處表示，依動物保護法及作業規範，走失犬隻找到飼主後必須歸還。我們希望的是，歸還前後的程序與費用協調能更清楚。</p></details>
+      <details><summary>飼主事後出現，還能把動物領回嗎？</summary><p>個案二的報導中，臺南市動保處表示應歸還飼主；醫院對程序與費用提出不同意見。本站不把該個案的說法當作所有情況的處理結論，實際仍須洽所在地動保機關。</p></details>
       <details><summary>我是飼主，現在可以做什麼？</summary><p>確認晶片登記的電話還能用，並在項圈掛上寫有電話的名牌。可以到「我該怎麼做？」選「我是飼主」，做 30 秒晶片檢查。</p></details>
       <details><summary>這個連署會送到哪裡？</summary><p>這是課堂模擬連署，不會送出，也不保存任何資料。如果你認同這個訴求，可以透過政府的公開意見管道表達，例如國發會的公共政策網路參與平臺。</p></details>
     </div>
@@ -836,7 +847,7 @@ fieldset[disabled]{opacity:.55}
     <div class="sec-head">
       <div><p class="eyebrow"><span class="eb">Check the source</span></p><h2 id="h-src">資料出處</h2></div>
       <p class="index"></p>
-      <p class="intro">資料最新年度：2026</p>
+      <p class="intro">資料包含不同年份；各項出處與限制請見下方。</p>
     </div>
     <p class="stepk">· 選擇你想了解的資料</p>
     <div class="claims" id="claims" role="group" aria-label="要核對的說法"></div>
@@ -844,6 +855,7 @@ fieldset[disabled]{opacity:.55}
       <div>
         
         <ul class="src-list" id="srcList" aria-live="polite"></ul>
+        <p class="src-limit note" id="srcLimit" aria-live="polite"></p>
       </div>
     </div>
   </div>
@@ -858,14 +870,14 @@ fieldset[disabled]{opacity:.55}
       <a class="btn" href="#petition">我要連署</a>
     </div>
     <div class="fine">
-      <span>2026 多媒體網頁設計 · 期中專案 · 王瑋蔓 514170428</span>
-      <span>課堂模擬網站，不是正式救援平台。插畫為自繪像素圖。</span>
+      <span>2026 多媒體網頁設計 · 期末專案 · 王瑋蔓 514170428</span>
+      <span>課堂模擬網站，不是正式救援平台。插畫為情境示意，非新聞現場照片。</span>
     </div>
   </div>
 </footer>
 
 <div class="fab" id="fab"><a class="btn btn--ghost" href="#tools">怎麼做</a><a class="btn" href="#petition">我要連署</a></div>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","name":"StrayHome：牀有家人，卻聯絡不上","inLanguage":"zh-Hant-TW","mainEntity":[{"@type":"Question","name":"發現受傷的浪浪，要打給誰？","acceptedAnswer":{"@type":"Answer","text":"可撥全國動物保護專線 1959，或所在縣市的 1999 市民專線。六都動保機關的通報電話與官方網站，整理在 StrayHome「我該怎麼做？」區塊。"}},{"@type":"Question","name":"送醫後聯絡不上飼主怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"先請醫院記下晶片號碼與撥打紀錄，再打給動保機關說明「已送醫、掃到晶片、聯絡不上飼主」，並留下經過與單據。以上為整理自公開資訊的建議，不是法律意見。"}},{"@type":"Question","name":"登記了晶片，就一定聯絡得到嗎？","acceptedAnswer":{"@type":"Answer","text":"不一定。依農業部資料，2025 年家貓登記率約 66.48%、家犬約 77.2%；登記後若換了手機號碼沒有更新，醫院掃到晶片也聯絡不上飼主，可到寵物登記管理資訊網的飼主專區更新。"}},{"@type":"Question","name":"受傷浪貓有晶片，為什麼不能直接手術？","acceptedAnswer":{"@type":"Answer","text":"依 2026 年 5 月的新聞報導，臺中一隻受傷的貓掃到晶片有登記飼主，但電話無人接聽；院方表示未取得飼主授權，無法直接進行縫合等侵入性手術。StrayHome 因此呼籲主管機關研議聯絡不上飼主時的緊急醫療程序。"}},{"@type":"Question","name":"這個訴求是要修改法律嗎？","acceptedAnswer":{"@type":"Answer","text":"不是指定修法。StrayHome 只請主管機關研議一套清楚的處理程序，可能是行政指引、作業規範或其他形式，由主管機關評估。"}},{"@type":"Question","name":"緊急醫療授權會不會被濫用？","acceptedAnswer":{"@type":"Answer","text":"訴求只限「傷勢危及生命、且已登記的飼主暫時聯絡不上」的情況；授權範圍、由誰判斷、要留下哪些紀錄，正是希望主管機關明確規範的部分。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","name":"StrayHome：牠有家人，卻聯絡不上","inLanguage":"zh-Hant-TW","mainEntity":[{"@type":"Question","name":"發現受傷的浪浪，要打給誰？","acceptedAnswer":{"@type":"Answer","text":"可撥全國動物保護專線 1959，或所在縣市的 1999 市民專線。六都動保機關的通報電話與官方網站，整理在 StrayHome「我該怎麼做？」區塊。"}},{"@type":"Question","name":"送醫後聯絡不上飼主怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"先請醫院記下晶片號碼與撥打紀錄，再打給動保機關說明「已送醫、掃到晶片、聯絡不上飼主」，並留下經過與單據。以上為整理自公開資訊的建議，不是法律意見。"}},{"@type":"Question","name":"登記了晶片，就一定聯絡得到嗎？","acceptedAnswer":{"@type":"Answer","text":"不一定。依農業部資料，2025 年家貓登記率約 66.48%、家犬約 77.2%；登記後若換了手機號碼沒有更新，醫院掃到晶片也聯絡不上飼主，可到寵物登記管理資訊網的飼主專區更新。"}},{"@type":"Question","name":"受傷浪貓有晶片，為什麼不能直接手術？","acceptedAnswer":{"@type":"Answer","text":"依 2026 年 5 月的新聞報導，臺中一隻受傷的貓掃到晶片有登記飼主，但電話無人接聽；院方表示未取得飼主授權，無法直接進行縫合等侵入性手術。StrayHome 因此呼籲主管機關研議聯絡不上飼主時的緊急醫療程序。"}},{"@type":"Question","name":"這個訴求是要修改法律嗎？","acceptedAnswer":{"@type":"Answer","text":"不是指定修法。StrayHome 只請主管機關研議一套清楚的處理程序，可能是行政指引、作業規範或其他形式，由主管機關評估。"}},{"@type":"Question","name":"緊急醫療授權會不會被濫用？","acceptedAnswer":{"@type":"Answer","text":"訴求只限「傷勢危及生命、且已登記的飼主暫時聯絡不上」的情況；授權範圍、由誰判斷、要留下哪些紀錄，正是希望主管機關明確規範的部分。"}}]}</script>
 <div class="pets" id="pets" aria-hidden="true"></div>
 
 <script>
@@ -1013,7 +1025,10 @@ function chip(){
   const a1=v('q1'),a2=v('q2'),a3=v('q3');
   const skip=a1==='no';$('#q2').disabled=skip;$('#q3').disabled=skip;
   const done=a1&&(skip||(a2&&a3));
-  if(!done)return;
+  if(!done){
+    $('#chipStatus').textContent='尚未完成';$('#chipTitle').textContent='請完成可作答的題目';
+    $('#chipTodo').innerHTML='<li>答完後會立即顯示對應的待辦清單。</li>';return;
+  }
   let todo=[],status,title;
   if(a1==='no'){status='尚未完成';title='先幫牠植入晶片並登記';
     todo=['帶牠到動物醫院或寵物登記站，植入晶片並完成寵物登記。','家犬、家貓都要辦寵物登記，規定與罰則以官方說明為準。',`登記後可到 <a href="${PET}" target="_blank" rel="noopener">寵物登記管理資訊網 ↗</a> 查詢資料。`];}
@@ -1079,15 +1094,20 @@ $('#exNext').addEventListener('click',()=>setState(Math.min(3,cur+1)));
 setState(0);
 
 /* ---------- petition ---------- */
-$('#petForm').addEventListener('submit',e=>{e.preventDefault();
+const petForm=$('#petForm'),petFields=petForm.innerHTML;
+petForm.addEventListener('click',e=>{
+  if(!e.target.closest('[data-restart]'))return;
+  petForm.innerHTML=petFields;petForm.reset();$('#pName').focus();
+});
+petForm.addEventListener('submit',e=>{e.preventDefault();
   const err=$('#pErr');const miss=[];
   if(!$('#pName').value.trim())miss.push('暱稱');
   if(!$('#pCity').value)miss.push('縣市');
   if(!$('input[name=who]:checked'))miss.push('身分');
   if(!$('#pOk').checked)miss.push('勾選「我了解這是課堂模擬」');
-  if(miss.length){err.hidden=false;err.textContent='還差：'+miss.join('、')+'。';return}
+  if(miss.length){err.hidden=false;err.textContent='還差：'+miss.join('、')+'。';err.focus();return}
   const name=$('#pName').value.trim().slice(0,20);
-  const f=$('#petForm');f.innerHTML=`<div class="done" role="status"><span class="pill">模擬送出完成</span><h3>謝謝你，${name.replace(/[<>&"]/g,'')}</h3><p>你的模擬連署已完成。這是課堂 Demo，資料沒有送出也沒有保存。</p><p>想讓更多人知道，可以把網站分享給身邊照顧浪浪的朋友。</p><button class="btn" type="button" data-top>回到首頁</button></div>`;
+  const f=$('#petForm');f.innerHTML=`<div class="done" role="status" tabindex="-1"><span class="pill">模擬送出完成</span><h3>謝謝你，${name.replace(/[<>&"]/g,'')}</h3><p>你的模擬連署已完成。這是課堂 Demo，表單內容未提交伺服器，也未寫入持久儲存。</p><p>想讓更多人知道，可以把網站分享給身邊照顧浪浪的朋友。</p><button class="btn" type="button" data-restart>再做一次模擬</button> <button class="btn btn--ghost" type="button" data-top>回到首頁</button></div>`;f.querySelector('.done').focus();
 });
 
 /* ---------- sources ---------- */
@@ -1100,7 +1120,7 @@ const SRC={
     ['臺中市動物保護防疫處：急難動物救援標準作業程序','https://www.animal.taichung.gov.tw/2054169/post','臺中市政府｜2026/11/4 查閱'],
     ['臺南市動物防疫保護處（首頁聯絡資訊：犬貓急難救援專線）','https://ahipo.tainan.gov.tw/','臺南市政府｜2026/11/4 查閱'],
     ['高雄市動物保護處：流浪犬貓通報方式','https://livestock.kcg.gov.tw/FileUploadListC004330.aspx?Cond=5f374553-c01f-46a9-ba4d-3ef72bf4d05c','高雄市政府｜2026/5/21 更新']],
-    limit:'三個頁面都沒有說明「有登記飼主卻聯絡不上」的動物如何處理，也沒有說明救治費用由誰負擔。這只代表頁面沒寫，不代表制度上沒有規定。'},
+    limit:'各地通報方式、服務時段與處理程序可能不同，請以所在地動保機關的現行說明為準。以下連結供查詢，不代替獸醫師的醫療判斷。'},
   chip:{label:'晶片登記與更新方式',items:[
     ['寵物登記管理資訊網（登記預申辦、寵物資料查詢、飼主專區）','https://www.pet.gov.tw/','農業部官方網站'],
     ['寵物登記 FAQ','https://www.pet.gov.tw/Web/FAQ.aspx','寵物登記管理資訊網'],
@@ -1133,6 +1153,7 @@ Object.entries(SRC).forEach(([k,v],i)=>{const b=document.createElement('button')
 function showSrc(k,btn){
   $$('.claim').forEach(x=>x.setAttribute('aria-pressed',x===btn));
   const v=SRC[k];
+  $('#srcLimit').textContent='資料限制：'+v.limit;
   $('#srcList').innerHTML=v.items.map(([t,u,y])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a><span class="y">${y}</span></li>`).join('');
 }
 showSrc('phones',cl.firstChild);
@@ -1204,3 +1225,4 @@ addEventListener('resize',()=>{if(mx===null)for(const p of pets){p.y=innerHeight
 
 </body>
 </html>
+
