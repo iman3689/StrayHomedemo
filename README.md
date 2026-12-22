@@ -2,7 +2,6 @@
 
 以「受傷犬貓已登記晶片，卻聯絡不上飼主」為主題的單頁倡議網站。透過故事、互動數據、新聞個案與模擬連署說明議題，另提供通報資訊及晶片登記自我檢查。
 
-- 作者：王瑋蔓，514170428
 - 課程：2026 多媒體網頁設計
 - [公開 Demo](https://iman3689.github.io/StrayHomedemo/)
 - [GitHub 倉庫](https://github.com/iman3689/StrayHomedemo)
