@@ -1186,7 +1186,7 @@ let lastPointerAt=performance.now();
 addEventListener('pointerdown',e=>{
   if(reduce)return;
   const now=performance.now();lastPointerAt=now;
-  for(const p of pets)if(Math.hypot(e.clientX-p.x,e.clientY-(p.y-p.w/2))<p.w*.6){
+  for(const p of pets)if(p.state!=='interact'&&Math.hypot(e.clientX-p.x,e.clientY-(p.y-p.w/2))<p.w*.6){
     // A pet click plays just this action once, never a sequence of idle actions.
     setPetState(p,'interact',now,p.sp.happy.length*220);
   }
@@ -1197,9 +1197,12 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){
   mx=e.clientX;my=e.clientY;
 }},{passive:true});
 function show(p,anim,t,every){                       // pick frame t/every of an animation and show it
-  const list=p.sp[anim]||p.sp.sit,i=Math.floor(t/every)%list.length,n=p.map[`${p.sp[anim]?anim:'sit'}-${i}`];
+  // A pointer event may arrive after the current RAF timestamp. Never select a negative frame.
+  const key=p.sp[anim]?.length?anim:'sit',list=p.sp[key];
+  const i=Math.floor(Math.max(0,t)/every)%list.length,n=p.map[`${key}-${i}`];
+  if(!n)return;                                    // retain the visible frame if an asset is unavailable
   if(n!==p.cur){if(p.cur)p.cur.style.display='none';n.style.display='inline';p.cur=n}
-  p.el.dataset.f=anim;
+  p.el.dataset.f=key;
 }
 function draw(p){p.el.style.transform=`translate(${Math.round(p.x-p.w/2)}px,${Math.round(p.y-p.sp.ground/p.S*p.w)}px)`;if(p.drawnFace!==p.face){p.drawnFace=p.face;const g=p.el.querySelector('.flip');if(p.face<0)g.setAttribute('transform',`translate(${p.S} 0) scale(-1 1)`);else g.removeAttribute('transform')}}
 const RUN_START=120,RUN_STOP=24;
@@ -1226,12 +1229,13 @@ function step(p,tx,ty,now,dt){
   const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy);
   if(d>RUN_START&&p.state!=='follow')setPetState(p,'follow',now);
   if(p.state==='follow'){
-    if(d<=RUN_STOP){setPetState(p,'idle',now);show(p,'sit',0,1)}
+    if(d<=RUN_STOP+.01){setPetState(p,'idle',now);show(p,'sit',0,1)}
     else{
-      const distance=Math.min(d-RUN_STOP,p.speed*dt/1000);
+      const remaining=d-RUN_STOP,distance=Math.min(remaining,p.speed*dt/1000);
       p.x+=dx/d*distance;p.y+=dy/d*distance;
       if((dx>10&&p.face<0)||(dx<-10&&p.face>0))p.face=-p.face;
-      show(p,'run',now-p.stateAt,160);
+      if(distance>=remaining){setPetState(p,'idle',now);show(p,'sit',0,1)}
+      else show(p,'run',now-p.stateAt,160);
     }
   }else if(p.state==='idle'){
     if(now>=p.nextIdleAt)pickIdleAction(p,now);
