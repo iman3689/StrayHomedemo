@@ -1175,12 +1175,12 @@ function makePet(sp){
   return {el,map,S,w:petScale(sp)};
 }
 // one pet per visit: 小橘 or 小黑, 50/50
-function addPet(sp,x,off,speed){const m=makePet(sp);m.el.querySelector('svg').style.width=m.w+'px';
+function addPet(sp,x,speed){const m=makePet(sp);m.el.querySelector('svg').style.width=m.w+'px';
   const now=performance.now();
-  return {...m,sp,x,y:innerHeight-90,off,speed,face:1,cur:null,
+  return {...m,sp,x,y:innerHeight-90,speed,face:1,cur:null,
     state:'idle',stateAt:now,stateUntil:0,nextIdleAt:now+idlePause(),lastAction:null}}
 // Speed is CSS pixels per second, independent of the display refresh rate.
-const pets=[Math.random()<.5?addPet(DOG,60,-34,200):addPet(CAT,60,-34,200)];
+const pets=[Math.random()<.5?addPet(DOG,60,200):addPet(CAT,60,200)];
 let mx=null,my=null;
 let lastPointerAt=performance.now();
 addEventListener('pointerdown',e=>{
@@ -1199,17 +1199,22 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){
 function show(p,anim,t,every){                       // pick frame t/every of an animation and show it
   // A pointer event may arrive after the current RAF timestamp. Never select a negative frame.
   const key=p.sp[anim]?.length?anim:'sit',list=p.sp[key];
-  const i=Math.floor(Math.max(0,t)/every)%list.length,n=p.map[`${key}-${i}`];
+  // Return through the middle dog pose instead of snapping from landing to takeoff.
+  const sequence=key==='run'&&p.sp===DOG?[0,1,2,1]:list.map((_,i)=>i);
+  const i=sequence[Math.floor(Math.max(0,t)/every)%sequence.length],n=p.map[`${key}-${i}`];
   if(!n)return;                                    // retain the visible frame if an asset is unavailable
   if(n!==p.cur){if(p.cur)p.cur.style.display='none';n.style.display='inline';p.cur=n}
   p.el.dataset.f=key;
 }
 function draw(p){p.el.style.transform=`translate(${Math.round(p.x-p.w/2)}px,${Math.round(p.y-p.sp.ground/p.S*p.w)}px)`;if(p.drawnFace!==p.face){p.drawnFace=p.face;const g=p.el.querySelector('.flip');if(p.face<0)g.setAttribute('transform',`translate(${p.S} 0) scale(-1 1)`);else g.removeAttribute('transform')}}
 const RUN_START=120,RUN_STOP=24;
+// The target and the arrival check both use the visible body's centre.
+function atPointer(p){return mx!==null&&Math.hypot(mx-p.x,my-(p.y-p.w/2))<=p.w*.8}
 const IDLE_FRAME_MS={look:550,groom:260,yawn:1100,stretch:350,sleep:1000};
 function idlePause(){return 8000+Math.random()*6000}
 function setPetState(p,state,now,duration=0){
   p.state=state;p.stateAt=now;p.stateUntil=now+duration;p.el.dataset.state=state;
+  if(state==='follow')p.runDistance=0;
   if(state==='idle')p.nextIdleAt=now+idlePause();
 }
 function pickIdleAction(p,now){
@@ -1227,15 +1232,18 @@ function step(p,tx,ty,now,dt){
     setPetState(p,'idle',now);show(p,'sit',0,1);draw(p);return;
   }
   const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy);
-  if(d>RUN_START&&p.state!=='follow')setPetState(p,'follow',now);
+  if(d>RUN_START&&!atPointer(p)&&p.state!=='follow')setPetState(p,'follow',now);
   if(p.state==='follow'){
-    if(d<=RUN_STOP+.01){setPetState(p,'idle',now);show(p,'sit',0,1)}
+    if(d<=RUN_STOP+.01||atPointer(p)){setPetState(p,'idle',now);show(p,'sit',0,1)}
     else{
       const remaining=d-RUN_STOP,distance=Math.min(remaining,p.speed*dt/1000);
       p.x+=dx/d*distance;p.y+=dy/d*distance;
+      p.runDistance+=distance;
       if((dx>10&&p.face<0)||(dx<-10&&p.face>0))p.face=-p.face;
-      if(distance>=remaining){setPetState(p,'idle',now);show(p,'sit',0,1)}
-      else show(p,'run',now-p.stateAt,160);
+      if(distance>=remaining||atPointer(p)){setPetState(p,'idle',now);show(p,'sit',0,1)}
+      // Match the gait to actual travel: changing speed also changes the step cadence.
+      else if(distance>0)show(p,'run',p.runDistance,p.w*.35);
+      else show(p,'sit',0,1);
     }
   }else if(p.state==='idle'){
     if(now>=p.nextIdleAt)pickIdleAction(p,now);
@@ -1251,7 +1259,7 @@ function step(p,tx,ty,now,dt){
 let lastFrame=null;
 function loop(now){
   const dt=lastFrame===null?0:Math.min(50,Math.max(0,now-lastFrame));lastFrame=now;
-  for(const p of pets)step(p,mx===null?p.x:mx+p.off,my===null?p.y:my+34,now,dt);
+  for(const p of pets)step(p,mx===null?p.x:mx,my===null?p.y:my+p.w/2,now,dt);
   requestAnimationFrame(loop);
 }
 for(const p of pets){show(p,'sit',0,1);draw(p)}
