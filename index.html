@@ -1180,7 +1180,7 @@ function addPet(sp,x,off,speed){const m=makePet(sp);m.el.querySelector('svg').st
   return {...m,sp,x,y:innerHeight-90,off,speed,face:1,cur:null,
     state:'idle',stateAt:now,stateUntil:0,nextIdleAt:now+idlePause(),lastAction:null}}
 // Speed is CSS pixels per second, independent of the display refresh rate.
-const pets=[Math.random()<.5?addPet(DOG,60,-34,100):addPet(CAT,60,-34,100)];
+const pets=[Math.random()<.5?addPet(DOG,60,-34,120):addPet(CAT,60,-34,120)];
 let mx=null,my=null;
 let lastPointerAt=performance.now();
 addEventListener('pointerdown',e=>{
