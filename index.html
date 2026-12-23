@@ -1228,7 +1228,7 @@ function step(p,tx,ty,now,dt){
   if(p.state==='follow'){
     if(d<=RUN_STOP){setPetState(p,'idle',now);show(p,'sit',0,1)}
     else{
-      const distance=Math.min(d-RUN_STOP,Math.min(p.speed,30+d*.35)*dt/1000);
+      const distance=Math.min(d-RUN_STOP,p.speed*dt/1000);
       p.x+=dx/d*distance;p.y+=dy/d*distance;
       if((dx>10&&p.face<0)||(dx<-10&&p.face>0))p.face=-p.face;
       show(p,'run',now-p.stateAt,160);
